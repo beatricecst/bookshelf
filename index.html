@@ -18,6 +18,10 @@
   --accent: #4c6272;
   --rule: #cbc8bb;
   --slip: #f4f1e7;
+  --slip-ink: #34352f;
+  --slip-soft: #64645a;
+  --wood-a: #dcc8a9;
+  --wood-b: #c8b08c;
   --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", "Noto Serif SC", Georgia, serif;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .2 .42 0 0 0 -.15'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23a)'/%3E%3C/svg%3E");
   --fibres: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700' fill='none' stroke-linecap='round'%3E%3Cpath stroke='%23fff' stroke-opacity='.6' stroke-width='1.1' d='M503 613q23 11 19 6M641 234q-15 14 22 14M230 136q2 1 -20 -21M591 82q12 7 19 15M201 55q7 -14 -31 -24M234 287q12 -17 21 -6M491 645q-14 15 -9 14M341 551q-26 -13 20 15M324 456q9 -13 -6 -6M275 565q-8 -17 -30 10M150 450q-20 0 11 -22M57 40q-13 -5 -32 4M424 446q0 -14 34 14M243 316q-5 -13 1 -5M55 459q22 -11 -21 -11M143 51q-23 11 24 -15M612 232q2 14 -14 20M174 469q15 6 -24 -1M470 257q-26 -1 37 -7M60 255q-15 7 35 -20M83 189q-13 10 -5 -26M376 343q-2 -14 -29 -21M253 636q14 -3 -37 12M417 420q13 11 -22 11M535 628q-18 6 -15 14M197 358q-12 -3 -14 -16M607 241q17 6 23 12M120 471q-23 -12 -25 -24M564 301q-11 7 -6 0M650 542q-8 15 -16 20M110 169q-12 12 33 15M115 326q-13 -5 -36 -22M315 461q2 -3 -31 -24M220 328q-3 15 35 -18M134 410q-18 10 4 16M574 638q-18 -16 -36 4M406 359q-24 -17 38 14M116 533q-22 1 2 -18M114 117q2 16 9 21M85 172q24 3 7 -21M524 119q0 -17 25 10M54 431q-2 -18 -29 -21M132 158q-10 8 4 -2M634 508q2 11 31 -21M571 566q-25 1 38 -21M532 62q-12 -11 25 23'/%3E%3Cpath stroke='%238a7a58' stroke-opacity='.2' stroke-width='.7' d='M537 301q-26 5 0 -17M247 570q-16 3 18 5M287 374q-1 -2 -13 14M481 245q-13 6 -10 11M364 254q-18 -10 25 -4M81 105q-9 -8 -24 2M522 321q-13 8 10 14M572 545q17 2 19 -6M116 72q-9 -16 -3 10M402 356q15 18 -36 15M179 454q3 -6 -35 23M312 283q23 -9 -32 14M158 497q-20 16 9 -22M242 244q26 12 -6 -15M51 523q8 -16 -16 -12M318 394q8 15 26 13M203 442q24 -4 -27 0M437 173q2 11 -13 14M46 425q9 18 26 24M391 514q-6 -5 -26 20'/%3E%3C/svg%3E");
@@ -55,7 +59,7 @@ h1 { margin: 0; font-weight: 400; font-size: clamp(30px, 4.4vw, 40px); line-heig
   height: 13px; border-radius: 1px;
   background:
     repeating-linear-gradient(90.4deg, transparent 0 31px, rgba(122,92,58,.1) 31px 32px, transparent 32px 53px, rgba(122,92,58,.07) 53px 55px),
-    linear-gradient(#dcc8a9 0 3px, #c8b08c 3px);
+    linear-gradient(var(--wood-a) 0 3px, var(--wood-b) 3px);
   box-shadow: 0 12px 18px -8px rgba(74,62,42,.32);
 }
 .slot { position: relative; flex: none; }
@@ -83,7 +87,7 @@ button.spine:focus-visible { outline-offset: 2px; transform: translateY(-8px); }
 .spine .t span { line-height: 1.3; letter-spacing: .03em; text-wrap: balance; }
 .spine .a { writing-mode: vertical-rl; white-space: nowrap; line-height: 1.2; margin-bottom: 16px; }
 /* b0: a pasted title slip */
-.b0 .t span { background: var(--slip); color: var(--ink); padding: 9px 4px; box-shadow: 0 0 0 1px rgba(60,55,40,.18); }
+.b0 .t span { background: var(--slip); color: var(--slip-ink); padding: 9px 4px; box-shadow: 0 0 0 1px rgba(60,55,40,.18); }
 .b0 .t { padding: 1px; }
 /* b1: an obi, the paper band round the foot of a Japanese book */
 .b1 .a {
@@ -93,6 +97,47 @@ button.spine:focus-visible { outline-offset: 2px; transform: translateY(-8px); }
 /* b2: bare paper, one fine rule */
 .b2 .a { padding-top: 12px; background: linear-gradient(currentColor, currentColor) 50% 0 / 14px 1px no-repeat; }
 .f0, .f1, .f2 { font-family: var(--serif); font-weight: 500; }
+
+/* ---- moods: each one changes the paper, the wood and the light in the room ---- */
+.scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--fibres), var(--grain), var(--wall); }
+.scene::before, .scene::after { content: ""; position: absolute; pointer-events: none; }
+.controls .hint { align-self: center; min-width: 52px; color: var(--ink-soft); font-size: 14px; }
+
+[data-mood="rain"] { --wall: #c6ced1; --ink: #2b3439; --ink-soft: #4a565c; --accent: #3d5a6b; --rule: #a5b0b5; --wood-a: #a9a59b; --wood-b: #8f8b81; }
+[data-mood="rain"] .scene { background: linear-gradient(rgba(150,165,173,.55), transparent 60%), var(--grain), var(--wall); }
+[data-mood="rain"] .scene::before { inset: -400px 0 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M338 130l-8 50M373 271l-5 29M258 127l-11 69M46 80l-6 35M210 240l-7 43M214 278l-5 34M313 127l-4 28M130 208l-7 45M113 199l-6 38M56 71l-11 67M336 227l-6 36M87 0l-4 28M127 110l-6 38M105 148l-8 48M121 276l-11 68M124 93l-6 40M216 152l-5 29M204 212l-6 38M94 135l-5 32M189 154l-11 66M320 1l-11 66M367 173l-5 32M178 181l-8 47M266 161l-6 39M266 241l-6 39M49 131l-5 29'/%3E%3C/svg%3E"); animation: fall 9s linear infinite; }
+[data-mood="rain"] .scene::after { inset: -400px 0 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' fill='none' stroke='%23fff' stroke-opacity='.6' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M338 130l-8 50M373 271l-5 29M258 127l-11 69M46 80l-6 35M210 240l-7 43M214 278l-5 34M313 127l-4 28M130 208l-7 45M113 199l-6 38M56 71l-11 67M336 227l-6 36M87 0l-4 28M127 110l-6 38M105 148l-8 48M121 276l-11 68M124 93l-6 40M216 152l-5 29M204 212l-6 38M94 135l-5 32M189 154l-11 66M320 1l-11 66M367 173l-5 32M178 181l-8 47M266 161l-6 39M266 241l-6 39M49 131l-5 29'/%3E%3C/svg%3E") 170px 90px / 260px 260px; opacity: .5; animation: fall-far 11s linear infinite; }
+@keyframes fall { to { transform: translate(-64px, 400px); } }
+@keyframes fall-far { to { transform: translate(-42px, 260px); } }
+
+[data-mood="morning"] { --wall: #f3e8d6; --ink: #3d352a; --ink-soft: #6b5f4d; --accent: #a0622f; --rule: #dccbb0; --wood-a: #ecd6b0; --wood-b: #d9bb8c; }
+[data-mood="morning"] .scene { background: radial-gradient(90vmax 70vmax at 100% 0, rgba(255,205,140,.5), transparent 70%), var(--fibres), var(--grain), var(--wall); }
+/* sun through a paper window */
+[data-mood="morning"] .scene::before {
+  right: 2%; top: -6%; width: min(560px, 90vw); height: 92%; transform: skew(-16deg, 9deg); filter: blur(5px);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 9px), rgba(214,178,128,.34) calc(25% - 9px) 25%),
+    repeating-linear-gradient(transparent 0 151px, rgba(214,178,128,.34) 151px 160px), rgba(255,250,232,.62);
+  -webkit-mask: linear-gradient(200deg, #000 20%, transparent 88%); mask: linear-gradient(200deg, #000 20%, transparent 88%);
+}
+
+[data-mood="night"] { --fibres: linear-gradient(transparent, transparent); --wall: #232c3b; --ink: #ebe5d6; --ink-soft: #b4b8bb; --accent: #d9b878; --rule: #455063; --wood-a: #8a6a4d; --wood-b: #69503a; }
+[data-mood="night"] .scene { background: linear-gradient(#1b2331, transparent 75%), radial-gradient(70vmax 40vmax at 50% 105%, rgba(217,160,90,.2), transparent), var(--grain), var(--wall); }
+[data-mood="night"] .scene::before { inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' fill='%23f3ead2' fill-opacity='.55'%3E%3Ccircle cx='371' cy='211' r='0.7'/%3E%3Ccircle cx='567' cy='219' r='0.9'/%3E%3Ccircle cx='390' cy='301' r='0.7'/%3E%3Ccircle cx='468' cy='28' r='1.3'/%3E%3Ccircle cx='190' cy='324' r='0.7'/%3E%3Ccircle cx='126' cy='391' r='0.7'/%3E%3Ccircle cx='478' cy='181' r='1.3'/%3E%3Ccircle cx='368' cy='273' r='0.9'/%3E%3Ccircle cx='478' cy='60' r='1.3'/%3E%3Ccircle cx='381' cy='156' r='0.7'/%3E%3Ccircle cx='448' cy='51' r='0.7'/%3E%3Ccircle cx='353' cy='267' r='1.3'/%3E%3Ccircle cx='376' cy='80' r='0.9'/%3E%3Ccircle cx='287' cy='364' r='1.3'/%3E%3Ccircle cx='99' cy='164' r='1.3'/%3E%3Ccircle cx='329' cy='161' r='0.7'/%3E%3Ccircle cx='85' cy='325' r='0.7'/%3E%3Ccircle cx='321' cy='252' r='0.7'/%3E%3Ccircle cx='54' cy='46' r='1.3'/%3E%3Ccircle cx='551' cy='212' r='0.7'/%3E%3Ccircle cx='248' cy='384' r='1.3'/%3E%3Ccircle cx='357' cy='133' r='0.9'/%3E%3Ccircle cx='436' cy='79' r='0.7'/%3E%3Ccircle cx='38' cy='257' r='0.9'/%3E%3Ccircle cx='217' cy='71' r='1.3'/%3E%3Ccircle cx='582' cy='72' r='1.3'/%3E%3C/svg%3E"); -webkit-mask: linear-gradient(#000, transparent 75%); mask: linear-gradient(#000, transparent 75%); }
+[data-mood="night"] .scene::after {
+  right: clamp(-40px, 5vw, 90px); top: 7vh; width: 118px; height: 118px; border-radius: 50%;
+  background: radial-gradient(circle at 42% 40%, #f4ead0, #ddcfab); opacity: .82; box-shadow: 0 0 90px 24px rgba(244,234,208,.16);
+}
+
+[data-mood="nostalgia"] { --wall: #e2d5ba; --ink: #3a2c22; --ink-soft: #655341; --accent: #2f6354; --rule: #c6b594; --wood-a: #8f4f3a; --wood-b: #713a2b; }
+[data-mood="nostalgia"] .scene { background: radial-gradient(120vmax 90vmax at 50% 30%, transparent 40%, rgba(134,92,48,.24)), var(--fibres), var(--grain), var(--wall); }
+/* old Hong Kong floor tiles */
+[data-mood="nostalgia"] .scene::before { inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23477061' stroke-opacity='.34' stroke-width='1.2'%3E%3Cpath d='M36 0a36 36 0 0 0 36 36a36 36 0 0 0-36 36a36 36 0 0 0-36-36a36 36 0 0 0 36-36z'/%3E%3Ccircle cx='36' cy='36' r='9'/%3E%3Ccircle cx='0' cy='0' r='9'/%3E%3Ccircle cx='72' cy='0' r='9'/%3E%3Ccircle cx='0' cy='72' r='9'/%3E%3Ccircle cx='72' cy='72' r='9'/%3E%3C/svg%3E") 50% 0; -webkit-mask: linear-gradient(transparent 30%, #000); mask: linear-gradient(transparent 30%, #000); }
+
+/* ---- inside a book: favourite quotes, then notes ---- */
+.part { margin: 26px 0 0; padding-top: 20px; border-top: 1px solid var(--rule); max-width: 62ch; }
+.part h3 { margin: 0 0 8px; font-weight: 500; font-size: 15px; color: var(--ink-soft); }
+.quotes blockquote { margin: 0 0 12px; font-size: 19px; line-height: 1.65; white-space: pre-line; overflow-wrap: break-word; }
 
 /* ---- the reading record: every small spine is one book, in its shelf colour ---- */
 .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 20px; margin-top: 2px; color: var(--ink-soft); }
@@ -113,7 +158,7 @@ button.spine:focus-visible { outline-offset: 2px; transform: translateY(-8px); }
 button.tally { min-height: 32px; }
 button.tally span { border-bottom: 1px solid var(--rule); }
 .tally b { font-weight: 500; }
-.minis { display: flex; align-items: flex-end; height: 30px; margin-top: 4px; border-bottom: 2px solid #c8b08c; }
+.minis { display: flex; align-items: flex-end; height: 30px; margin-top: 4px; border-bottom: 2px solid var(--wood-b); }
 .mini { flex: none; width: min(14px, 100% / var(--most)); height: var(--mh); padding-right: min(2px, 20%); }
 .mini i { display: block; height: 100%; background: var(--cloth); box-shadow: inset 0 0 0 1px rgba(50,45,30,.3); border-radius: 1px 1px 0 0; }
 .more { margin: 6px 0 0; color: var(--ink-soft); font-size: 15px; }
@@ -144,7 +189,7 @@ dialog::backdrop { background: transparent; }
 .face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .face::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(50,45,30,.16), transparent 4%); }
 /* the plain cover: a stitched booklet with a title slip */
-.plain { position: absolute; inset: 0; background: var(--cloth) var(--grain); color: var(--ink); }
+.plain { position: absolute; inset: 0; background: var(--cloth) var(--grain); color: var(--slip-ink); }
 .plain::before {
   content: ""; position: absolute; inset: 0 auto 0 0; width: 9%; border-right: 1.5px solid var(--slip);
   background: linear-gradient(var(--slip), var(--slip)) 0 8% / 100% 1.5px no-repeat, linear-gradient(var(--slip), var(--slip)) 0 36% / 100% 1.5px no-repeat,
@@ -162,15 +207,25 @@ dialog::backdrop { background: transparent; }
 .meta { margin: 20px 0 0; color: var(--ink-soft); }
 .meta p { margin: 0; }
 .takeaway { margin: 28px 0 0; font-size: 21px; line-height: 1.6; color: var(--accent); white-space: pre-line; }
-.notes { margin: 24px 0 0; padding-top: 22px; border-top: 1px solid var(--rule); max-width: 62ch; }
 .notes p { margin: 0 0 .8em; white-space: pre-line; overflow-wrap: break-word; }
 .notes .none { color: var(--ink-soft); }
 .turn { display: flex; gap: 28px; margin-top: 12px; }
 .turn button, .shut { min-height: 44px; min-width: 44px; color: var(--ink-soft); transition: color .2s; }
-.shut { position: fixed; z-index: 2; top: max(14px, env(safe-area-inset-top)); right: max(20px, env(safe-area-inset-right)); padding: 0 14px; background: var(--slip); border-radius: 2px; box-shadow: 0 0 0 1px rgba(60,55,40,.16), 0 3px 8px -3px rgba(70,60,40,.3); }
-@media (hover: hover) { .link:hover, button.tally:hover span { text-decoration-color: currentColor; border-color: currentColor; } .group button:hover, .turn button:hover, .shut:hover { color: var(--ink); } }
+.shut { position: fixed; z-index: 2; top: max(14px, env(safe-area-inset-top)); right: max(20px, env(safe-area-inset-right)); padding: 0 14px; color: var(--slip-soft); background: var(--slip); border-radius: 2px; box-shadow: 0 0 0 1px rgba(60,55,40,.16), 0 3px 8px -3px rgba(70,60,40,.3); }
+@media (hover: hover) { .link:hover, button.tally:hover span { text-decoration-color: currentColor; border-color: currentColor; } .group button:hover, .turn button:hover { color: var(--ink); } .shut:hover { color: var(--slip-ink); } }
 
 @media (max-width: 680px) {
+  [data-mood="night"] .scene::after { width: 44px; height: 44px; top: 16px; right: 22px; }
+  /* one swipeable line each, so the books stay near the top */
+  #labels, #moods {
+    flex-wrap: nowrap; width: calc(100% + 2 * var(--gutter)); margin: 0 calc(-1 * var(--gutter)); padding: 0 calc(var(--gutter) + 14px) 0 var(--gutter);
+    overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+  }
+  #labels::-webkit-scrollbar, #moods::-webkit-scrollbar { display: none; }
+  #labels > *, #moods > * { flex: none; }
+  .group button:focus-visible { outline-offset: -3px; }
+  .controls .hint { min-width: 0; }
+
   .tallies { grid-template-columns: minmax(0, 1fr); }
   button.tally { min-height: 44px; }
   .figures { gap: 16px 36px; }
@@ -185,11 +240,13 @@ dialog::backdrop { background: transparent; }
 </style>
 </head>
 <body>
+<div class="scene" id="scene" aria-hidden="true"></div>
 <main class="page">
   <h1>My Bookshelf</h1>
   <div class="top"><p class="count" id="count" role="status"></p><button type="button" class="link" id="to-record" hidden>Reading record</button></div>
   <div class="controls" id="controls" hidden>
     <div class="group" id="labels" role="group" aria-label="Filter by label"></div>
+    <div class="group" id="moods" role="group" aria-label="Choose a mood" hidden><span class="hint" aria-hidden="true">Mood</span></div>
     <div class="group" id="sort" role="group" aria-label="Sort by date read">
       <button type="button" data-sort="new" aria-pressed="true"><span>Newest first</span></button>
       <button type="button" data-sort="old" aria-pressed="false"><span>Oldest first</span></button>
@@ -213,9 +270,10 @@ dialog::backdrop { background: transparent; }
     <div class="words" id="words">
       <h2 id="d-title" tabindex="-1"></h2>
       <p class="by" id="d-author"></p>
-      <div class="meta"><p id="d-date"></p><p id="d-labels"></p></div>
+      <div class="meta"><p id="d-fav">One of my favourites</p><p id="d-date"></p><p id="d-labels"></p></div>
       <p class="takeaway" id="d-takeaway"></p>
-      <div class="notes" id="d-notes"></div>
+      <section class="part quotes" id="d-quotes"><h3 id="d-quotes-title"></h3><div></div></section>
+      <section class="part notes"><h3>Notes</h3><div id="d-notes"></div></section>
       <div class="turn" id="turn">
         <button type="button" id="prev">Previous</button>
         <button type="button" id="next">Next</button>
@@ -240,7 +298,10 @@ dialog::backdrop { background: transparent; }
   ];
   const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
-  let books = [], shown = [], label = null, sort = 'new';
+  const FAVOURITES = '*favourites*';   // stands in for a label when filtering
+  // Mood names as written in books.json, and the look each one brings. Any other name works too, in the everyday look.
+  const LOOKS = { 'a rainy day': 'rain', 'a quiet morning': 'morning', 'late at night': 'night', 'feeling nostalgic': 'nostalgia' };
+  let books = [], shown = [], label = null, mood = null, sort = 'new';
   let current = null, pushed = false, busy = false, lastWidth = 0;
 
   const el = (tag, cls, text) => {
@@ -282,8 +343,12 @@ dialog::backdrop { background: transparent; }
         title, slug, date, month, year, when, cloth: CLOTHS[c],
         author: text(r.author),
         labels: [].concat(r.labels || []).map(text).filter(Boolean),
+        moods: [].concat(r.moods || []).map(text).filter(Boolean),
         isbn: text(r.isbn).replace(/[^0-9Xx]/g, ''),
-        cover: text(r.cover), takeaway: text(r.takeaway), notes: text(r.notes),
+        cover: text(r.cover), favourite: r.favourite === true || /^(true|yes)$/i.test(text(r.favourite)),
+        // Quotation marks are added by the page, so any typed around the whole quote are dropped.
+        quotes: [].concat(r.quotes || []).map(q => text(q).replace(/^["“](.*)["”]$/s, '$1')).filter(Boolean),
+        takeaway: text(r.takeaway), notes: text(r.notes),
         binding: h % 3, face: (h >>> 4) % 3,
         tall: .84 + ((h >>> 8) % 17) / 100, wide: 44 + (h >>> 14) % 21
       };
@@ -349,7 +414,7 @@ dialog::backdrop { background: transparent; }
     b.size = max;
     const s = makeSpine(b, 'div');
     bench.append(s);
-    const box = s.firstChild, inner = box.firstChild;
+    const box = s.querySelector('.t'), inner = box.firstChild;
     const edge = b.binding === 0 ? 2 : 0;
     const fits = () => inner.offsetHeight <= box.clientHeight - edge && inner.scrollHeight <= box.clientHeight - edge && inner.offsetWidth <= box.clientWidth - 12;
     while (!fits()) {
@@ -397,7 +462,7 @@ dialog::backdrop { background: transparent; }
         btn.type = 'button';
         btn.dataset.slug = b.slug;
         btn.setAttribute('aria-haspopup', 'dialog');
-        btn.setAttribute('aria-label', [b.title, b.author && 'by ' + b.author, b.when.replace('Read', 'read')].filter(Boolean).join(', '));
+        btn.setAttribute('aria-label', [b.title, b.author && 'by ' + b.author, b.when.replace('Read', 'read'), b.favourite && 'a favourite'].filter(Boolean).join(', '));
         btn.addEventListener('click', () => open(b));
         const warm = () => getCover(b);
         btn.addEventListener('pointerenter', warm);
@@ -432,26 +497,57 @@ dialog::backdrop { background: transparent; }
   /* ---------- sort and filter ---------- */
   function refresh() {
     const dir = sort === 'new' ? -1 : 1;
-    shown = books.filter(b => !label || b.labels.includes(label));
+    shown = books.filter(b => mood ? b.moods.includes(mood) : !label || (label === FAVOURITES ? b.favourite : b.labels.includes(label)));
     // Undated books always stand at the end.
     shown.sort((a, b) => !a.date || !b.date ? (a.date ? -1 : b.date ? 1 : 0) : dir * a.date.localeCompare(b.date));
     const n = shown.length;
-    $('count').textContent = `${n} ${n === 1 ? 'book' : 'books'}${label ? ' on ' + label.toLowerCase() : ''}`;
-    for (const b of $('labels').children) b.setAttribute('aria-pressed', String((b.dataset.label || null) === label));
+    $('count').textContent = label === FAVOURITES ? `${n} ${n === 1 ? 'favourite' : 'favourites'}` : `${n} ${n === 1 ? 'book' : 'books'}${mood ? ', ' + mood.toLowerCase() : label ? ' on ' + label.toLowerCase() : ''}`;
+    setScene(mood && LOOKS[mood.toLowerCase()] || '');
+    for (const b of $('moods').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.name === mood));
+    for (const b of $('labels').children) b.setAttribute('aria-pressed', String(!mood && (b.dataset.label || null) === label));
     for (const b of $('sort').children) b.setAttribute('aria-pressed', String(b.dataset.sort === sort));
+    // On a phone these rows swipe sideways: keep the chosen one in view.
+    for (const row of [$('labels'), $('moods')]) {
+      const on = row.querySelector('[aria-pressed="true"]');
+      if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;
+    }
     layout();
     if (!calm.matches) caseEl.querySelectorAll('.slot').forEach(s => s.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: 'ease-out' }));
   }
+  function setScene(look) {
+    const root = document.documentElement, scene = $('scene');
+    if ((root.dataset.mood || '') === look) return;
+    if (!calm.matches) {
+      // Let the old room fade away over the new one.
+      const old = scene.cloneNode(), was = getComputedStyle(scene);
+      old.removeAttribute('id');
+      old.style.background = was.background;
+      scene.after(old);
+      old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease' }).finished.catch(() => {}).then(() => old.remove());
+    }
+    if (look) root.dataset.mood = look; else delete root.dataset.mood;
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--wall').trim();
+  }
   function buildControls() {
     const names = [...new Set(books.flatMap(b => b.labels))].sort((a, b) => a.localeCompare(b));
-    for (const name of [null, ...names]) {
+    for (const name of [null, ...(books.some(b => b.favourite) ? [FAVOURITES] : []), ...names]) {
       const btn = el('button');
       btn.type = 'button';
       if (name) btn.dataset.label = name;
-      btn.append(el('span', '', name || 'All books'));
-      btn.addEventListener('click', () => { label = label === name ? null : name; refresh(); });
+      btn.append(el('span', '', name === FAVOURITES ? 'Favourites' : name || 'All books'));
+      btn.addEventListener('click', () => { label = !mood && label === name ? null : name; mood = null; refresh(); });
       $('labels').append(btn);
     }
+    const moods = [...new Set(books.flatMap(b => b.moods))], known = m => (Object.keys(LOOKS).indexOf(m.toLowerCase()) + 99) % 99;
+    for (const name of moods.sort((a, b) => known(a) - known(b))) {
+      const btn = el('button');
+      btn.type = 'button';
+      btn.dataset.name = name;
+      btn.append(el('span', '', name));
+      btn.addEventListener('click', () => { mood = mood === name ? null : name; label = null; refresh(); });
+      $('moods').append(btn);
+    }
+    $('moods').hidden = !moods.length;
     $('sort').addEventListener('click', e => {
       const btn = e.target.closest('button');
       if (btn) { sort = btn.dataset.sort; refresh(); }
@@ -476,6 +572,8 @@ dialog::backdrop { background: transparent; }
     const figure = (name, value) => { const d = el('div'); d.append(el('dt', '', name), el('dd', '', value)); $('figures').append(d); };
     figure(books.length === 1 ? 'book read' : 'books read', books.length);
     if (authors.length) figure(authors.length === 1 ? 'author' : 'authors', authors.length);
+    const loved = books.filter(b => b.favourite).length;
+    if (loved) figure(loved === 1 ? 'favourite' : 'favourites', loved);
     // Only name a busiest month when one month really stands out.
     if (months.length > 1 && months[0][1].length > months[1][1].length) {
       const [m, list] = months[0];
@@ -513,6 +611,7 @@ dialog::backdrop { background: transparent; }
     };
     const show = name => {
       label = name;
+      mood = null;
       refresh();
       scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
       [...$('labels').children].find(n => n.dataset.label === name)?.focus({ preventScroll: true });
@@ -536,6 +635,10 @@ dialog::backdrop { background: transparent; }
     put($('d-author'), b.author);
     $('d-date').textContent = b.when || 'Date not recorded';
     $('d-labels').textContent = b.labels.join(', ');
+    $('d-fav').hidden = !b.favourite;
+    $('d-quotes').hidden = !b.quotes.length;
+    $('d-quotes-title').textContent = b.quotes.length > 1 ? 'Favourite quotes' : 'Favourite quote';
+    $('d-quotes').lastElementChild.replaceChildren(...b.quotes.map(q => el('blockquote', '', `“${q}”`)));
     $('d-takeaway').textContent = b.takeaway;
     $('d-takeaway').hidden = !b.takeaway;
     $('d-notes').replaceChildren(...(b.notes
@@ -582,7 +685,7 @@ dialog::backdrop { background: transparent; }
   function open(b, fromUrl) {
     if (busy || current === b) return;
     if (current) return swap(b, fromUrl);
-    if (!shown.includes(b)) { label = null; refresh(); }
+    if (!shown.includes(b)) { label = mood = null; refresh(); }
     current = b;
     if (!fromUrl) { history.pushState(null, '', '#' + encodeURIComponent(b.slug)); pushed = true; }
     document.documentElement.classList.add('reading');
@@ -604,7 +707,7 @@ dialog::backdrop { background: transparent; }
   }
 
   function swap(b, fromUrl) {
-    if (!shown.includes(b)) { label = null; refresh(); }
+    if (!shown.includes(b)) { label = mood = null; refresh(); }
     current.slot.classList.remove('out');
     current = b;
     b.slot.classList.add('out');
@@ -729,7 +832,7 @@ dialog::backdrop { background: transparent; }
     }
     // Lettering is measured, so wait for the fonts (but not for long).
     const fonts = ['400 20px "Shippori Mincho"', '500 20px "Shippori Mincho"'];
-    const chinese = books.map(b => b.title + b.author).filter(isChinese).join('');
+    const chinese = books.map(b => b.title + b.author + b.quotes.join('')).filter(isChinese).join('');
     await Promise.race([Promise.allSettled([...fonts.map(f => document.fonts.load(f)), chinese && document.fonts.load('500 20px "Noto Serif SC"', chinese)]), new Promise(r => setTimeout(r, 2500))]);
     buildControls();
     buildRecord();
