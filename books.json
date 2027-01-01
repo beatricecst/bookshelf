@@ -75,7 +75,7 @@
     "favourite": false,
     "quotes": [],
     "takeaway": "",
-    "notes": ""
+    "notes": "I will read this book every year, whenever I need healing.\n\nWhenever I need a reminder that life can get better."
   },
   {
     "title": "An American Marriage",
@@ -85,10 +85,10 @@
     "dateRead": "2024-09",
     "isbn": "9781616208776",
     "cover": "",
-    "favourite": false,
-    "quotes": [],
+    "favourite": true,
+    "quotes": ["“Is it love, or is it convenience?” Gloria asked me that Thanksgiving Day after my father had stormed upstairs and Andre went to gather our coats. She explained that convenience, habit, comfort, obligation—these are all things that wear the same clothing as love sometimes.\n\nLove is supposed to be convenient. It’s supposed to be easy. Don’t they say that in First Corinthians?"],
     "takeaway": "",
-    "notes": ""
+    "notes": "An all time favourite. Love, loyalty, convenience."
   },
   {
     "title": "Norwegian Wood",
@@ -140,7 +140,7 @@
     "favourite": false,
     "quotes": [],
     "takeaway": "",
-    "notes": ""
+    "notes": "Someone asked me how can books be of the genre horror. How can it be horrifying without visuals?\n\nSo I pointed her to this book. Human nature can be the most horrifying thing, a tragic life can be the most horrifying thing.\n\nYour imagination when reading can be more horrifying than watching some jump scare in the cinema."
   },
   {
     "title": "Klara and the Sun",
@@ -153,7 +153,7 @@
     "favourite": false,
     "quotes": [],
     "takeaway": "",
-    "notes": ""
+    "notes": "Not as good as Never Let Me Go."
   },
   {
     "title": "Born a Crime",
@@ -166,7 +166,7 @@
     "favourite": false,
     "quotes": [],
     "takeaway": "",
-    "notes": ""
+    "notes": "Very inspiring book, and a very interesting life of a black person.\n\nI like how he told his stories in a lighthearted and comedic way, even though what happened to him was quite miserable and dark."
   },
   {
     "title": "Kitchen",

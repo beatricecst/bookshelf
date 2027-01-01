@@ -638,7 +638,7 @@ dialog::backdrop { background: transparent; }
     $('d-fav').hidden = !b.favourite;
     $('d-quotes').hidden = !b.quotes.length;
     $('d-quotes-title').textContent = b.quotes.length > 1 ? 'Favourite quotes' : 'Favourite quote';
-    $('d-quotes').lastElementChild.replaceChildren(...b.quotes.map(q => el('blockquote', '', `“${q}”`)));
+    $('d-quotes').lastElementChild.replaceChildren(...b.quotes.map(q => el('blockquote', '', /["“”]/.test(q) ? q : `“${q}”`)));
     $('d-takeaway').textContent = b.takeaway;
     $('d-takeaway').hidden = !b.takeaway;
     $('d-notes').replaceChildren(...(b.notes
